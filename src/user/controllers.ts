@@ -8,14 +8,14 @@ import {
   forgotPassword,
 } from "./service.js";
 import { generateToken } from "../utils/jwt.js";
-import { Auth } from "../middleware/auth.js";
+//import { Auth } from "../middleware/auth.js";
 
 export const UserRouter = Router();
-UserRouter.get("/", Auth, async (request: any, response: any) => {
+UserRouter.get("/", async (request: any, response: any) => {
   response.json({ user: await findAll() });
 })
 
-  .get("/me", Auth, async (request: any, response: any) => {
+  .get("/me", async (request: any, response: any) => {
     response.json({ user: await findByID(request.userID) });
   })
 
@@ -32,11 +32,11 @@ UserRouter.get("/", Auth, async (request: any, response: any) => {
     }
   })
 
-  .get("/:id", Auth, async (request, response) => {
+  .get("/:id",  async (request, response) => {
     response.json({ user: await findByID(request.params.id) });
   })
 
-  .put("/:id", Auth, async (request, response) => {
+  .put("/:id",  async (request, response) => {
     response.json({ user: await updateByID(request.params.id, request.body) });
   })
 
